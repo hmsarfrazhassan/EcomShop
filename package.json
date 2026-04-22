@@ -1,0 +1,24 @@
+{
+  "name": "ecomshop",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon ./backend/index.js",
+    "start": "NODE_ENV=DEVELOPMENT node ./backend/index.js",
+    "prod": "NODE_ENV=PRODUCTION node ./backend/index.js",
+    "seeder": "node backend/seeder/seeder.js"
+  },
+  "keywords": [],
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.5.0",
+    "slugify": "^1.6.9"
+  }
+}
