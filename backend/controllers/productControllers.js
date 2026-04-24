@@ -1,21 +1,34 @@
 import ErrorResponse from "../utils/ErrorResponse.js";
 import Product from "../models/Product.js";
 import catchAsyncErrors from "../middlewares/catchAsyncErrors.js";
+import ApiFilters from "../utils/ApiFilters.js";
 
 export const getAllProducts = async (req, res, next) => {
   try {
-    const products = await Product.find();
+    const resPerPage = 2;
+    const apiFilters = new ApiFilters(Product, req?.query)
+      .search()
+      .prodFilters()
+      .pagination(resPerPage);
 
-    if (!products.length) {
-      //   return next(new ErrorResponse("Products not found", 400));
-      //   return res.status(400).json({
-      //     success: false,
-      //     message: "Products not found",
-      //   });
+    console.log("Start of console");
+    console.log("what is the query ", apiFilters.query);
+    console.log("end of the above console");
+
+    const products = await apiFilters.query;
+    const totalProducts = await Product.countDocuments();
+
+    if (!products?.length) {
+      return res.status(400).json({
+        success: false,
+        message: "Products not found",
+      });
     }
     return res.status(200).json({
       success: true,
-      count: products.length,
+      resPerPage,
+      totalProducts,
+      count: products?.length,
       data: products,
     });
   } catch (error) {
