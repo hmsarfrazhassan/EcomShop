@@ -2,6 +2,7 @@ import express from "express";
 import "../backend/config/config.js";
 import connectionDB from "./config/db.js";
 import productRoutes from "./routes/productRoutes.js";
+import errorMiddleware from "./middlewares/error.js";
 
 connectionDB();
 
@@ -11,6 +12,9 @@ app.use(express.json());
 
 app.use("/api/v1/product", productRoutes);
 app.use("/api/v1/admin/product", productRoutes);
+
+// error middleware
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 5000;
 const server = app.listen(PORT, () => {

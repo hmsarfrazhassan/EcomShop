@@ -1,14 +1,17 @@
+import ErrorResponse from "../utils/ErrorResponse.js";
 import Product from "../models/Product.js";
+import catchAsyncErrors from "../middlewares/catchAsyncErrors.js";
 
-export const getAllProducts = async (req, res) => {
+export const getAllProducts = async (req, res, next) => {
   try {
     const products = await Product.find();
 
     if (!products.length) {
-      return res.status(400).json({
-        success: false,
-        message: "Products not found",
-      });
+      //   return next(new ErrorResponse("Products not found", 400));
+      //   return res.status(400).json({
+      //     success: false,
+      //     message: "Products not found",
+      //   });
     }
     return res.status(200).json({
       success: true,
@@ -53,7 +56,7 @@ export const createProduct = async (req, res) => {
   }
 };
 
-export const getProduct = async (req, res) => {
+export const getProduct = catchAsyncErrors(async (req, res, next) => {
   try {
     const { id } = req.params;
     if (!id) {
@@ -64,22 +67,17 @@ export const getProduct = async (req, res) => {
     }
     const product = await Product.findById(id);
     if (!product) {
-      return res.status(400).json({
-        success: false,
-        message: "No product found",
-      });
+      return next(new ErrorResponse(`Product not found with id of ${id}`, 400));
     }
     return res.status(200).json({
       success: true,
       data: product,
     });
   } catch (error) {
-    return res.status(500).json({
-      success: true,
-      message: `Error: ${error.message}`,
-    });
+    // next(error);
+    next(error);
   }
-};
+});
 
 export const deleteProduct = async (req, res) => {
   try {
