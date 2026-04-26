@@ -2,6 +2,7 @@ import express from "express";
 import "../backend/config/config.js";
 import connectionDB from "./config/db.js";
 import productRoutes from "./routes/productRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import errorMiddleware from "./middlewares/error.js";
 
 connectionDB();
@@ -12,6 +13,8 @@ app.use(express.json());
 
 app.use("/api/v1/product", productRoutes);
 app.use("/api/v1/admin/product", productRoutes);
+
+app.use("/api/v1/auth", authRoutes);
 
 // error middleware
 app.use(errorMiddleware);
